@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Local databases / artifacts
+db.sqlite3
+*.sqlite3
+
+# Django static collected output
+staticfiles/
+
+# Editor / OS
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini

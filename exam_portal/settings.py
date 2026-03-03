@@ -56,18 +56,25 @@ WSGI_APPLICATION = "exam_portal.wsgi.application"
 
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.environ.get("DB_NAME", "exam_portal_db"),
-        "USER": os.environ.get("DB_USER", "exam_portal_user"),
-        "PASSWORD": os.environ.get("DB_PASSWORD", "change_this_password"),
-        "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
-        "PORT": os.environ.get("DB_PORT", "3306"),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
-    }
+    "default": (
+        {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+        if os.environ.get("USE_SQLITE", "1") == "1"
+        else {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("DB_NAME", "exam_portal_db"),
+            "USER": os.environ.get("DB_USER", "exam_portal_user"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", "change_this_password"),
+            "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("DB_PORT", "3306"),
+            "OPTIONS": {
+                "charset": "utf8mb4",
+                "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    )
 }
 
 
